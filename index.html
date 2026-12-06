@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F6F3">
+  <title>Habit Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="today" aria-label="Today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      Today
+    </button>
+    <button data-tab="progress" aria-label="Progress">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
+      Progress
+    </button>
+    <button data-tab="habits" aria-label="Habits">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      Habits
+    </button>
+    <button data-tab="backup" aria-label="Backup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Backup
+    </button>
+  </nav>
+
+  <dialog id="editor">
+    <form id="editor-form" method="dialog">
+      <h2 id="editor-title">Edit habit</h2>
+      <label>Name
+        <input name="name" required maxlength="40">
+      </label>
+      <label>Type
+        <select name="type">
+          <option value="check">Checkbox (done / not done)</option>
+          <option value="count">Counter (e.g. reps, partial points)</option>
+        </select>
+      </label>
+      <div class="when-check">
+        <label>Target (shown as a note)
+          <input name="target" maxlength="40" placeholder="e.g. 30 min">
+        </label>
+      </div>
+      <div class="when-count row">
+        <label>Goal
+          <input name="goal" type="number" min="1" max="10000" inputmode="numeric">
+        </label>
+        <label>Unit
+          <input name="unit" maxlength="12" placeholder="reps">
+        </label>
+        <label>Step
+          <input name="step" type="number" min="1" max="1000" inputmode="numeric">
+        </label>
+      </div>
+      <label>Points
+        <input name="points" type="number" min="0" max="100" required inputmode="numeric">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="editor-delete" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="editor-cancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
